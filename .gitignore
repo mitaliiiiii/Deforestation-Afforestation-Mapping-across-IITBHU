@@ -1,0 +1,12 @@
+# environments and caches
+venv/
+.venv/
+__pycache__/
+.env
+node_modules/
+dist/
+
+# local only
+.claude/
+report/
+link.txt

@@ -1,0 +1,4 @@
+fastapi
+uvicorn
+earthengine-api>=1.5
+python-dotenv

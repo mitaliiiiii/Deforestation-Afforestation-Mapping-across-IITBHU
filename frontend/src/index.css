@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #0a0c10;
+  --panel-bg: rgba(20, 24, 33, 0.85);
+  --accent-green: #00ff88;
+  --accent-blue: #00d4ff;
+  --accent-red: #ff4d4d;
+  --text-primary: #e0e6ed;
+  --text-secondary: #94a3b8;
+  --border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+/* No global `* { margin: 0; padding: 0 }` reset here: Tailwind's preflight
+   already does it, and an unlayered reset would override every p-* / m-* utility. */
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Outfit', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* Leaflet Layout Fixes */
+.leaflet-container {
+  height: 100% !important;
+  width: 100% !important;
+  background: #0d1117 !important;
+  z-index: 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
